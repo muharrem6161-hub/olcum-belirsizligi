@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olcum-belirsizligi"
+version = "0.1.0"
+description = "GUM ve Monte Carlo yöntemleriyle ölçüm belirsizliği hesaplama araçları"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+cihaz = ["pyvisa>=1.13"]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["belirsizlik"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
